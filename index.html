@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igualdade de Gênero</title>
+  <style>
+    body { font-family: "Poppins", Arial, sans-serif; margin: 0; padding: 0; background: #e0f7fa; color: #333; }
+    header, footer { background: #00796b; color: white; padding: 20px; text-align: center; }
+    nav a { margin: 0 12px; color: white; text-decoration: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    nav a:hover { text-decoration: underline; color: #ffd85e; }
+    main { padding: 20px; max-width: 900px; margin: auto; }
+    section { display: none; margin-bottom: 40px; animation: fadeIn 0.8s ease; }
+    section.ativo { display: block; }
+    h1,h2 { color: #00796b; }
+    img { width: 90%; max-height: 300px; border-radius: 10px; margin: 15px auto; display: block; object-fit: cover; }
+    .video-container iframe { width: 100%; height: 300px; margin-bottom: 20px; border-radius: 10px; }
+    .quiz-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    .pergunta { margin-bottom: 20px; font-weight: bold; }
+    .opcao { display: block; background: #e7f5ff; border: none; padding: 10px; margin: 5px 0; border-radius: 5px; cursor: pointer; transition: 0.3s; width: 100%; }
+    .opcao:hover { background: #bde0ff; transform: scale(1.03); }
+    .correta { background: #b5f5b5 !important; }
+    .errada { background: #ffb5b5 !important; }
+    .feedback-result { text-align: center; margin-top: 15px; font-weight: bold; color: #333; }
+    footer { font-size: 0.9em; border-top: 3px solid #004d40; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Igualdade de Gênero</h1>
+    <nav>
+      <a onclick="mostrarAba('home', this)">Início</a>
+      <a onclick="mostrarAba('conceito', this)">Conceito</a>
+      <a onclick="mostrarAba('importancia', this)">Importância</a>
+      <a onclick="mostrarAba('videos', this)">Vídeos</a>
+      <a onclick="mostrarAba('quiz', this)">Quiz</a>
+      <a onclick="mostrarAba('final', this)">Conclusão</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="ativo">
+      <h2>Bem-vindo ao projeto Igualdade de Gênero</h2>
+      <p>O projeto <strong>Igualdade de Gênero</strong> foi inspirado pela Quarta Conferência Mundial sobre as Mulheres, realizada em Pequim em 1995 pela ONU. O objetivo é promover direitos iguais para todas as pessoas, sem distinção de gênero.</p>
+      <img src="https://images.pexels.com/photos/3184433/pexels-photo-3184433.jpeg" alt="Pessoas diversas unidas simbolizando igualdade">
+    </section>
+
+    <section id="conceito">
+      <h2>O que é Igualdade de Gênero?</h2>
+      <p>É o princípio que garante que todas as pessoas — homens, mulheres e pessoas não-binárias — tenham as mesmas oportunidades, direitos e condições em todas as áreas da vida.</p>
+      <img src="https://images.pexels.com/photos/3810792/pexels-photo-3810792.jpeg" alt="Homens e mulheres em reunião">
+    </section>
+
+    <section id="importancia">
+      <h2>Por que é importante?</h2>
+      <ul>
+        <li>Combate preconceito e violência de gênero.</li>
+        <li>Promove justiça e oportunidades iguais.</li>
+        <li>Valoriza o potencial de todas as pessoas.</li>
+        <li>Fortalece o desenvolvimento social e econômico.</li>
+      </ul>
+      <img src="https://images.pexels.com/photos/3810790/pexels-photo-3810790.jpeg" alt="Diversidade e inclusão no trabalho">
+    </section>
+
+    <section id="videos">
+      <h2>Vídeos Recomendados</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/ZCGLC-vziRc" title="ONU Mulheres - Igualdade de Gênero" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/WqW3Eeulng8" title="Campanha Igualdade Já" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quiz da Igualdade de Gênero</h2>
+      <div class="quiz-container" id="quizContainer"></div>
+      <div class="feedback-result" id="quizResultado"></div>
+    </section>
+
+    <section id="final">
+      <h2>Conclusão</h2>
+      <p>A igualdade de gênero é essencial para um mundo mais justo. Homens e mulheres devem ter as mesmas oportunidades em todas as áreas.</p>
+      <img src="https://images.pexels.com/photos/4496098/pexels-photo-4496098.jpeg" alt="Mãos unidas em sinal de união">
+    </section>
+  </main>
+
+  <footer>
+    <p>Site educativo sobre Igualdade de Gênero</p>
+  </footer>
+
+  <script>
+    // Navegação por abas
+    function mostrarAba(id, elem) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('ativo'));
+      document.getElementById(id).classList.add('ativo');
+      document.querySelectorAll('nav a').forEach(a => a.style.textDecoration = 'none');
+      elem.style.textDecoration = 'underline';
+    }
+
+    // Quiz
+    const perguntas = [
+      {texto:"O que é igualdade de gênero?", opcoes:["Dar mais direitos às mulheres","Garantir direitos iguais a todos","Tirar direitos dos homens"], correta:1},
+      {texto:"Quando surgiu o projeto Igualdade de Gênero?", opcoes:["1985","1995","2005"], correta:1},
+      {texto:"Quem liderou o projeto?", opcoes:["ONU","OMS","UNICEF"], correta:0},
+      {texto:"Onde foi criada a iniciativa?", opcoes:["Nova York","Pequim","Paris"], correta:1},
+      {texto:"Igualdade de gênero é sobre:", opcoes:["Poder","Justiça e respeito","Competição"], correta:1},
+      {texto:"Um exemplo de desigualdade é:", opcoes:["Salários desiguais","Direitos iguais","Empatia"], correta:0},
+      {texto:"Qual o papel da educação?", opcoes:["Manter status quo","Promover igualdade","Excluir minorias"], correta:1},
+      {texto:"A igualdade de gênero ajuda a:", opcoes:["Fortalecer economia","Gerar violência","Criar diferenças"], correta:0}
+    ];
+
+    let indicePergunta = 0, acertos = 0;
+    const quizContainer = document.getElementById('quizContainer');
+    const quizResultado = document.getElementById('quizResultado');
+
+    function mostrarPergunta() {
+      quizContainer.innerHTML = "";
+      quizResultado.innerHTML = "";
+      if (indicePergunta >= perguntas.length) {
+        quizResultado.innerHTML = `Você acertou ${acertos} de ${perguntas.length} perguntas.<br><button onclick="reiniciarQuiz()">Tentar novamente</button>`;
+        return;
+      }
+      const p = perguntas[indicePergunta];
+      const div = document.createElement('div');
+      div.classList.add('pergunta');
+      div.innerHTML = `<p>${p.texto}</p>`;
+      p.opcoes.forEach((opc,j)=>{
+        const btn = document.createElement('button');
+        btn.innerText = opc;
+        btn.classList.add('opcao');
+        btn.onclick = ()=>{
+          if(j===p.correta){btn.classList.add('correta'); acertos++;} else {btn.classList.add('errada');}
+          setTimeout(()=>{indicePergunta++; mostrarPergunta();},800);
+        };
+        div.appendChild(btn);
+      });
+      quizContainer.appendChild(div);
+    }
+
+    function reiniciarQuiz(){indicePergunta=0; acertos=0; mostrarPergunta();}
+    mostrarPergunta();
+  </script>
+</body>
+</html>
